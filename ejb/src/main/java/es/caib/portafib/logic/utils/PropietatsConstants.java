@@ -145,13 +145,24 @@ public class PropietatsConstants {
 
                 // Propietats de connexió amb l'aplicació COMANDA per l'enviament d'avisos
                 new Propietat(true, "es.caib.portafib.comanda.url",
-                        "URL de l'API interna de COMANDA per enviar avisos. Obligatòria si es volen enviar avisos a COMANDA. Exemple: https://dev.caib.es/comandaapi/interna"),
+                        "Nou a la versió 3.0.14. URL de l'API interna de COMANDA per enviar avisos. Obligatòria si es volen enviar avisos a "
+                        + "COMANDA. Es poden usur substitucions del fitxer de system.properties.\n"
+                        + "Exemples: https://dev.caib.es/comandaapi/interna, [=SP['alguna_clau_de_system_properties']], ..."),
                 new Propietat(true, "es.caib.portafib.comanda.username",
-                        "Nom d'usuari per autenticar-se contra l'API interna de COMANDA. Obligatòria si es volen enviar avisos a COMANDA."),
+                        "Nou a la versió 3.0.14. Nom d'usuari per autenticar-se contra l'API interna de COMANDA."
+                        + " Obligatòria si es volen enviar avisos a COMANDA."
+                                + " Es poden usur substitucions del fitxer de system.properties: " 
+                        + " [=SP['alguna_clau_de_system_properties']]"),
                 new Propietat(true, "es.caib.portafib.comanda.password",
-                        "Contrasenya per autenticar-se contra l'API interna de COMANDA. Obligatòria si es volen enviar avisos a COMANDA."),
+                        "Nou a la versió 3.0.14. Contrasenya per autenticar-se contra l'API interna de COMANDA."
+                        + " Obligatòria si es volen enviar avisos a COMANDA."
+                                + " Es poden usur substitucions del fitxer de system.properties: " 
+                        + " [=SP['alguna_clau_de_system_properties']]"),
                 new Propietat(true, "es.caib.portafib.comanda.entorncodi",
-                        "Codi de l'entorn (per exemple DEV, PRE, PRO) que s'envia a COMANDA juntament amb l'avís. Obligatòria si es volen enviar avisos a COMANDA.")
+                        "Nou a la versió 3.0.14. Codi de l'entorn (per exemple DEV, PRE, PRO) que s'envia a COMANDA"
+                        + " juntament amb l'avís. Obligatòria si es volen enviar avisos a COMANDA."
+                                + " Es poden usur substitucions del fitxer de system.properties: " 
+                                + " [=SP['alguna_clau_de_system_properties']]")
         };
 
         for (Propietat p : propietats_bbdd_per_entitat) {

@@ -1,10 +1,14 @@
 package es.caib.portafib.back.controller.admin;
 
+
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Properties;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -14,6 +18,7 @@ import org.fundaciobit.genapp.common.web.menuoptions.MenuOption;
 import org.fundaciobit.genapp.common.web.tiles.Tile;
 import org.fundaciobit.genapp.common.web.tiles.TileAttribute;
 import org.fundaciobit.genapp.common.web.tiles.TileType;
+import org.fundaciobit.pluginsib.utils.templateengine.TemplateEngine;
 import org.jboss.logging.Logger;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,6 +28,7 @@ import es.caib.comanda.model.management.Avis;
 import es.caib.comanda.model.management.AvisTipus;
 import es.caib.comanda.service.management.AppComandaClient;
 import es.caib.portafib.back.utils.Tab;
+import es.caib.portafib.commons.utils.Configuracio;
 import es.caib.portafib.commons.utils.Constants;
 import es.caib.portafib.logic.utils.PropietatGlobalUtil;
 
@@ -165,14 +171,22 @@ public class AvisComandaAdminController {
      * Obté una propietat global obligatòria de COMANDA. Si no està definida o
      * està buida llança una excepció.
      */
-    private static String getComandaRequiredProperty(final String val, String partialPropertyName) throws Exception{
+    private static String getComandaRequiredProperty(final String val, String partialPropertyName) throws Exception {
 
         if (val == null || val.trim().isEmpty()) {
             throw new Exception("La propietat global '" + Constants.PORTAFIB_PROPERTY_BASE + partialPropertyName
                     + "' és obligatòria si es volen enviar avisos a COMANDA. Vagi a 'Gestió de Propietats Globals'"
                     + " i seleccioni 'Propietats Globals Disponibles' per donar d'alta aquesta propietat");
         }
-        return val.trim();
+
+        Properties propietatsProp = Configuracio.getSystemAndFileProperties();
+
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("SP", propietatsProp);
+
+        String t = TemplateEngine.processExpressionLanguageSquareBrackets(val.trim(), parameters);
+
+        return t;
     }
 
     /**
