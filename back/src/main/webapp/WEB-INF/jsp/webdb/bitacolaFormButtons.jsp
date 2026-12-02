@@ -21,9 +21,9 @@
      <c:url var="thehref" value="${thelink}"/>
      <c:url var="thelink" value=""/>
     </c:if>
-    <a class="btn <c:out value="${button.style}" />" 
+    <a class="btn ${button.style.style}" 
        href="${thehref}" onclick="${thelink}">
-       <i class="${button.icon}"></i>&nbsp;<fmt:message key="${button.codeText}"/>
+       <i class="${button.icon} ${button.style.style eq 'btn-warning'?'':' icon-white'}"></i>&nbsp;<fmt:message key="${button.codeText}"/>
     </a>
     </c:if>
     </c:forEach>

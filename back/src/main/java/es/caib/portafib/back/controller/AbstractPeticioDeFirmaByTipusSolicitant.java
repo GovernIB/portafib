@@ -1720,13 +1720,13 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                 marcarRevisatCount++;
                 /* MARCAR REVISAT */
                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                        new AdditionalButton("far fa-check-square icon-white", "revisat",
+                        new AdditionalButton("far fa-check-square", "revisat",
                                 getContextWeb() + "/revisat/" + peticioDeFirmaID, AdditionalButtonStyle.WARNING));
             }
 
             /* VEURE DOC */
             filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                    new AdditionalButton("far fa-file icon-white", "veuredoc",
+                    new AdditionalButton("far fa-file", "veuredoc",
                             // getContextWeb() + "/docfirmat/" + peticioDeFirmaID,
                             "javascript:var win = window.open('" + request.getContextPath() + getContextWeb()
                                     + "/docfirmat/" + peticioDeFirmaID + "', '_blank'); win.focus();",
@@ -1734,7 +1734,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
 
             /* DESCARREGAR DOC */
             filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                    new AdditionalButton("fas fa-download icon-white", "descarregardoc",
+                    new AdditionalButton("fas fa-download", "descarregardoc",
                             // getContextWeb() + "/docfirmat/" + peticioDeFirmaID,
                             "javascript:var win = window.open('" + request.getContextPath() + getContextWeb()
                                     + "/docfirmat/descarregar/" + peticioDeFirmaID + "', '_blank'); win.focus();",
@@ -1744,12 +1744,13 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
             if (estat == ConstantsV2.TIPUSESTATPETICIODEFIRMA_NOINICIAT && !isNomesConsulta()) {
                 /* PETICIO EDITAR */
                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID, new AdditionalButton(
-                        "fas fa-pencil-alt icon-white", "peticiodefirma.editar", "javascript:goTo('"
+                        "fas fa-pencil-alt", "peticiodefirma.editar", "javascript:goTo('"
                                 + request.getContextPath() + getContextWeb() + "/" + peticioDeFirmaID + "/edit')",
                         AdditionalButtonStyle.WARNING));
                 /* FLUX EDITAR */
                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                        new AdditionalButton("/img/fluxicon.png", "fluxDeFirmes.editar",
+                        new AdditionalButton("fas fa-project-diagram", //"/img/fluxicon.png",
+                                "fluxDeFirmes.editar",
                                 "javascript:goTo('" + request.getContextPath() + getFluxPath() + "/"
                                         + peticioDeFirma.getFluxDeFirmesID() + "/edit?redirectOnModify="
                                         + getContextWeb() + "/list')",
@@ -1757,12 +1758,13 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
             } else {
                 /* FLUXDEFIRMES */
                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                        new AdditionalButton("fas fa-eye icon-white", "peticiodefirma.veuredetalls",
+                        new AdditionalButton("fas fa-eye", "peticiodefirma.veuredetalls",
                                 getContextWeb() + "/" + peticioDeFirmaID + "/edit", AdditionalButtonStyle.INFO));
 
                 filterForm
                         .addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("/img/fluxicon.png", "fluxDeFirmes.fluxDeFirmes",
+                                new AdditionalButton("fas fa-project-diagram", //"/img/fluxicon.png",
+                                        "fluxDeFirmes.fluxDeFirmes",
                                         getFluxPath() + "/view/" + peticioDeFirma.getFluxDeFirmesID()
                                                 + "?redirectOnModify=" + getContextWeb() + "/list&readOnly=true",
                                         AdditionalButtonStyle.INFO));
@@ -1778,7 +1780,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                 }
 
                 // Afegim Boto de gestió d'Annexes
-                filterForm.addAdditionalButtonByPK(peticioDeFirmaID, new AdditionalButton("icon-white far fa-file",
+                filterForm.addAdditionalButtonByPK(peticioDeFirmaID, new AdditionalButton("far fa-file",
                         "annex.annex.plural", getContextWeb() + "/gestioannexes/{0}", type));
             }
 
@@ -1789,7 +1791,8 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                     if (peticioDeFirma.getCustodiaInfoID() != null) {
                         /* VEURE CUSTODIA */
                         filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("/img/custodia.png", "custodia.view",
+                                new AdditionalButton("far fa-save", // "/img/custodia.png",
+                                        "custodia.view",
                                         getContextWeb() + "/veurecustodiainfo/" + peticioDeFirma.getCustodiaInfoID(),
                                         AdditionalButtonStyle.INFO));
 
@@ -1818,7 +1821,8 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                             if (pc != null && pc != ConstantsV2.POLITICA_CUSTODIA_NO_PERMETRE) {
                                 /* CREAR CUSTODIA */
                                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                        new AdditionalButton("/img/custodia.png", "custodia.crear",
+                                        new AdditionalButton("far fa-save", // "/img/custodia.png",
+                                                "custodia.crear",
                                                 getContextWeb() + "/afegircustodiainfo/" + peticioDeFirmaID,
                                                 AdditionalButtonStyle.WARNING));
                             }
@@ -1827,7 +1831,8 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                             /* MODIFICAR CUSTODIA */
                             if (!isNomesConsulta()) {
                                 filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                        new AdditionalButton("/img/custodia.png", "custodia.modificar",
+                                        new AdditionalButton("far fa-save", // "/img/custodia.png",
+                                                "custodia.modificar",
                                                 getContextWeb() + "/editarcustodiainfo/"
                                                         + peticioDeFirma.getCustodiaInfoID(),
                                                 AdditionalButtonStyle.WARNING));
@@ -1846,7 +1851,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                 if (!isNomesConsulta()) {
                     filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
                             new AdditionalButton(
-                                    "fas fa-play icon-white", "iniciar", "javascript:goTo('" + request.getContextPath()
+                                    "fas fa-play ", "iniciar", "javascript:goTo('" + request.getContextPath()
                                             + getContextWeb() + "/iniciar/" + peticioDeFirmaID + "')",
                                     AdditionalButtonStyle.SUCCESS));
 
@@ -1862,7 +1867,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                 if (!isNomesConsulta()) {
                     filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
                             new AdditionalButton(
-                                    "fas fa-pause icon-white", "pausar", "javascript:goTo('" + request.getContextPath()
+                                    "fas fa-pause", "pausar", "javascript:goTo('" + request.getContextPath()
                                             + getContextWeb() + "/pausar/" + peticioDeFirmaID + "')",
                                     AdditionalButtonStyle.WARNING));
 
@@ -1899,7 +1904,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                     /** REINICIALITZAR */
                     if (!isNomesConsulta()) {
                         filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("fas fa-redo icon-white", "reinicialitzar",
+                                new AdditionalButton("fas fa-redo", "reinicialitzar",
                                         "javascript:goTo('" + request.getContextPath() + getContextWeb()
                                                 + "/reinicialitzar/" + peticioDeFirmaID + "')",
                                         AdditionalButtonStyle.DANGER));
@@ -1931,7 +1936,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                         // NO Boto Esborrar
                     } else {
                         filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("fas fa-trash icon-white", "genapp.delete",
+                                new AdditionalButton("fas fa-trash ", "genapp.delete",
                                         // "javascript:goTo('" + request.getContextPath() + "/" + getContextWeb() + "/" +
                                         // peticioDeFirmaID + "/delete')",
                                         "javascript:openModal('" + request.getContextPath() + getContextWeb() + "/"
@@ -1945,12 +1950,12 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                     if (estat == ConstantsV2.TIPUSESTATPETICIODEFIRMA_ENPROCES
                             || estat == ConstantsV2.TIPUSESTATPETICIODEFIRMA_PAUSAT) {
                         filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("fas fa-trash icon-white", "genapp.delete",
+                                new AdditionalButton("fas fa-trash", "genapp.delete",
                                         "javascript:rebutjarEsborrar(" + peticioDeFirmaID + ");",
                                         AdditionalButtonStyle.DANGER));
                     } else {
                         filterForm.addAdditionalButtonByPK(peticioDeFirmaID,
-                                new AdditionalButton("fas fa-trash icon-white", "genapp.delete",
+                                new AdditionalButton("fas fa-trash", "genapp.delete",
                                         "javascript:esborrarAmbMotiu(" + peticioDeFirmaID + ");",
                                         AdditionalButtonStyle.DANGER));
                     }
@@ -2003,7 +2008,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                     filterForm.setDeleteSelectedButtonVisible(true);
                 } else {
                     filterForm.setDeleteSelectedButtonVisible(false);
-                    filterForm.addAdditionalButton(new AdditionalButton("fas fa-trash icon-white", "genapp.delete",
+                    filterForm.addAdditionalButton(new AdditionalButton("fas fa-trash", "genapp.delete",
                             "javascript:esborrarAmbMotiuSeleccionades();", AdditionalButtonStyle.DANGER));
                 }
             } else {
@@ -2012,13 +2017,13 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
 
             if (pausarMultiple) {
                 filterForm.addAdditionalButton(new AdditionalButton(
-                        "fas fa-pause icon-white", "pausar", "javascript:submitTo('peticioDeFirmaFilterForm'," + " '"
+                        "fas fa-pause", "pausar", "javascript:submitTo('peticioDeFirmaFilterForm'," + " '"
                                 + request.getContextPath() + getContextWeb() + "/pausarseleccionats');",
                         AdditionalButtonStyle.WARNING));
             }
 
             if (downloadMassiu) {
-                filterForm.addAdditionalButton(new AdditionalButton("fas fa-download icon-white", "descarregar.firmes",
+                filterForm.addAdditionalButton(new AdditionalButton("fas fa-download", "descarregar.firmes",
                         "javascript:submitTo('peticioDeFirmaFilterForm'," + " '" + request.getContextPath()
                                 + getContextWeb() + "/downloadseleccionats');",
                         AdditionalButtonStyle.SUCCESS));
@@ -2026,21 +2031,21 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
 
             if (reiniciable) {
                 filterForm.addAdditionalButton(new AdditionalButton(
-                        "fas fa-redo icon-white", "reinicialitzar", "javascript:submitTo('peticioDeFirmaFilterForm',"
+                        "fas fa-redo", "reinicialitzar", "javascript:submitTo('peticioDeFirmaFilterForm',"
                                 + " '" + request.getContextPath() + getContextWeb() + "/resetseleccionats');",
                         AdditionalButtonStyle.DANGER));
             }
 
             if (marcarRevisat) {
                 filterForm.addAdditionalButton(new AdditionalButton(
-                        "far fa-check-square icon-white", "revisat", "javascript:submitTo('peticioDeFirmaFilterForm',"
+                        "far fa-check-square", "revisat", "javascript:submitTo('peticioDeFirmaFilterForm',"
                                 + " '" + request.getContextPath() + getContextWeb() + "/marcarrevisatseleccionats');",
                         AdditionalButtonStyle.WARNING));
             }
 
             if (noIniciatMultiple) {
                 filterForm.addAdditionalButton(new AdditionalButton(
-                        "fas fa-play icon-white", "iniciar", "javascript:submitTo('peticioDeFirmaFilterForm','"
+                        "fas fa-play", "iniciar", "javascript:submitTo('peticioDeFirmaFilterForm','"
                                 + request.getContextPath() + getContextWeb() + "/iniciarseleccionats')",
                         AdditionalButtonStyle.SUCCESS));
             }
@@ -2054,7 +2059,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
             // per això cada vegada les hem de tornar a afegir
             if (fitxersOriginals) {
                 if (!isNomesConsulta()) {
-                    filterForm.addAdditionalButton(new AdditionalButton("fas fa-fire icon-white",
+                    filterForm.addAdditionalButton(new AdditionalButton("fas fa-fire",
                             "peticiodefirma.netejaesborrat.netejaroriginal",
                             "javascript:submitTo('peticioDeFirmaFilterForm'," + " '" + request.getContextPath()
                                     + getContextWeb() + "/netejarOriginal');",
@@ -2076,7 +2081,7 @@ public abstract class AbstractPeticioDeFirmaByTipusSolicitant extends AbstractPe
                 if (!isNomesConsulta()) {
                     filterForm
                             .addAdditionalButton(
-                                    new AdditionalButton("fas fa-broom icon-white",
+                                    new AdditionalButton("fas fa-broom",
                                             "peticiodefirma.netejaesborrat.netejaradaptat",
                                             "javascript:submitTo('peticioDeFirmaFilterForm'," + " '"
                                                     + request.getContextPath() + getContextWeb() + "/netejarAdaptat');",

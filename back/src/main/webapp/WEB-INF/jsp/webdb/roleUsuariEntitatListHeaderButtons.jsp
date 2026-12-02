@@ -61,9 +61,16 @@
         <c:url var="thehref" value="${thelink}"/>
         <c:url var="thelink" value=""/>
       </c:if>
-<a class="btn btn-sm <c:out value="${button.style}" /> float-right botoselecciolist" style=""  href="${thehref}" onclick="${thelink}" title="<fmt:message key="${button.codeText}"/>">
-         <i class="${button.icon}"></i>
-         <fmt:message key="${button.codeText}"/>
+<a class="btn btn-sm ${button.style.style} float-right botoselecciolist" href="${thehref}" onclick="${thelink}" title="<fmt:message key="${button.codeText}"/>">
+         <i class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'}"></i>
+         <c:choose>
+             <c:when test="${fn:startsWith(button.codeText,'=')}">
+               <c:out	 value="${fn:substringAfter(button.codeText, '=')}" escapeXml="false" />
+             </c:when>
+             <c:otherwise>
+               <fmt:message key="${button.codeText}"/>
+             </c:otherwise>
+         </c:choose>
       </a>
     </c:forEach>
   

@@ -9,19 +9,19 @@
             <div class="btn-group" role="group" >
             <c:if test="${__theFilterForm.editButtonVisible}">
             <a class="btn btn-warning" href="<c:url value="${contexte}/${tipusDocument.tipusDocumentID}/edit"/>" role="button" >
-               <i aria-hidden="true" class="fas fa-edit"></i>
+               <i aria-hidden="true" class="fas fa-edit  "></i>
                <span class="sr-only"><fmt:message key="genapp.edit"/></span>
             </a>
             </c:if>
             <c:if test="${__theFilterForm.viewButtonVisible}">
             <a class="btn btn-info" href="<c:url value="${contexte}/view/${tipusDocument.tipusDocumentID}"/>" role="button" >
-               <i aria-hidden="true" class="fas fa-eye"></i>
+               <i aria-hidden="true" class="fas fa-eye icon-white "></i>
                <span class="sr-only"><fmt:message key="genapp.view"/></span>
             </a>
             </c:if>
             <c:if test="${__theFilterForm.deleteButtonVisible}">
             <a class="btn btn-danger" href="javascript:void(0);" role="button"  onclick="openModal('<c:url value="${contexte}/${tipusDocument.tipusDocumentID}/delete"/>','show');">
-               <i aria-hidden="true" class="fas fa-trash icon-white"></i>
+               <i aria-hidden="true" class="fas fa-trash icon-white icon-white "></i>
                <span class="sr-only"><fmt:message key="genapp.delete"/></span>
             </a>
             </c:if>
@@ -33,11 +33,11 @@
                   <c:url var="thehref" value="${thelink}"/>
                   <c:url var="thelink" value=""/>
                   </c:if>
-                  <a class="btn <c:out value="${button.style}" />" href="${thehref}" role="button"  onclick="${thelink}">
+                  <a class="btn ${button.style.style}" href="${thehref}" role="button"  onclick="${thelink}">
                      <c:if test="${fn:startsWith(button.icon, '/')}">
                      <img src="<c:url value="${button.icon}"/>" alt="${button.codeText}"/>
                      </c:if>                     <c:if test="${!fn:startsWith(button.icon, '/')}">
-                     <i aria-hidden="true" class="${button.icon}"></i>
+                     <i aria-hidden="true" class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'} "></i>
                      </c:if>
                      <span class="sr-only"><fmt:message key="${button.codeText}"/></span>
                   </a>
@@ -52,11 +52,11 @@
                   <c:url var="thehref" value="${thelink}"/>
                   <c:url var="thelink" value=""/>
                   </c:if>
-                  <a class="btn <c:out value="${button.style}" />" href="${thehref}" role="button"  onclick="${thelink}">
+                  <a class="btn ${button.style.style}" href="${thehref}" role="button"  onclick="${thelink}">
                      <c:if test="${fn:startsWith(button.icon, '/')}">
                      <img src="<c:url value="${button.icon}"/>" alt="${button.codeText}"/>
                      </c:if>                     <c:if test="${!fn:startsWith(button.icon, '/')}">
-                     <i aria-hidden="true" class="${button.icon}"></i>
+                     <i aria-hidden="true" class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'} "></i>
                      </c:if>
                      <span class="sr-only"><fmt:message key="${button.codeText}"/></span>
                   </a>
@@ -70,30 +70,30 @@
             </c:when>
            <c:when test="${__theFilterForm.actionsRenderer == 2}">
                 <div class="btn-group">
-      <a class="btn btn-sm  ${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk])?'btn-secondary' : __theFilterForm.additionalInfoForActionsRendererByPK[pk]}" href="#" style="${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk])? '' : 'color: white;'}"><i class="fas fa-list ${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk])? '' : 'icon-white'}"></i> <fmt:message key="genapp.actions" /></a>
+      <a class="btn btn-sm  ${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk])?'btn-secondary' : __theFilterForm.additionalInfoForActionsRendererByPK[pk]}" href="#" style="${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk] or __theFilterForm.additionalInfoForActionsRendererByPK[pk] eq 'btn-warning' or __theFilterForm.additionalInfoForActionsRendererByPK[pk] eq 'btn-light')?'':'color:white' }"><i class="fas fa-list ${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk] or __theFilterForm.additionalInfoForActionsRendererByPK[pk] eq 'btn-warning' or __theFilterForm.additionalInfoForActionsRendererByPK[pk] eq 'btn-light')? '' : ' icon-white'}"></i> <fmt:message key="genapp.actions" /></a>
       <a class="btn btn-sm ${(empty __theFilterForm.additionalInfoForActionsRendererByPK[pk])?'btn-secondary' : __theFilterForm.additionalInfoForActionsRendererByPK[pk]} dropdown-toggle" data-toggle="dropdown" href="#" aria-label="Opcions">&nbsp;<span class="caret"> </span></a>
   <ul class="dropdown-menu float-right" style="min-width:35px;padding:5px 5px 0px 5px;margin:0px;font-size: 12px" >
             <c:if test="${__theFilterForm.editButtonVisible}">
             <li>
             <a class="btn btn-warning btn-sm a_item" style="margin-bottom:5px;color: white;" href="<c:url value="${contexte}/${tipusDocument.tipusDocumentID}/edit"/>" onclick="null">
-            <i aria-hidden="true" class="fas fa-edit"></i>
-             <fmt:message key="genapp.edit"/>
+            <i aria-hidden="true" class="fas fa-edit  "></i>
+            <fmt:message key="genapp.edit"/>
             </a>
             </li>
             </c:if>
             <c:if test="${__theFilterForm.viewButtonVisible}">
             <li>
             <a class="btn btn-info btn-sm a_item" style="margin-bottom:5px;color: white;" href="<c:url value="${contexte}/view/${tipusDocument.tipusDocumentID}"/>" onclick="null">
-            <i aria-hidden="true" class="fas fa-eye"></i>
-             <fmt:message key="genapp.view"/>
+            <i aria-hidden="true" class="fas fa-eye icon-white "></i>
+            <fmt:message key="genapp.view"/>
             </a>
             </li>
             </c:if>
             <c:if test="${__theFilterForm.deleteButtonVisible}">
             <li>
             <a class="btn btn-danger btn-sm a_item" style="margin-bottom:5px;color: white;" href="javascript:void(0);" onclick="openModal('<c:url value="${contexte}/${tipusDocument.tipusDocumentID}/delete"/>','show');">
-            <i aria-hidden="true" class="fas fa-trash icon-white"></i>
-             <fmt:message key="genapp.delete"/>
+            <i aria-hidden="true" class="fas fa-trash icon-white icon-white "></i>
+            <fmt:message key="genapp.delete"/>
             </a>
             </li>
             </c:if>
@@ -106,13 +106,19 @@
                   <c:url var="thelink" value=""/>
                   </c:if>
                   <li>
-                  <a class="btn <c:out value="${button.style}" /> btn-sm a_item" style="margin-bottom:5px;color: white;" href="${thehref}" onclick="${thelink}">
+                  <a class="btn ${button.style.style} btn-sm a_item" style="margin-bottom:5px;${(empty button.style.style)? '' : 'color: white;'};" href="${thehref}" onclick="${thelink}">
                   <c:if test="${fn:startsWith(button.icon, '/')}">
                   <img src="<c:url value="${button.icon}"/>" alt="${button.codeText}"/>
                   </c:if>                  <c:if test="${!fn:startsWith(button.icon, '/')}">
-                  <i aria-hidden="true" class="${button.icon}"></i>
+                  <i aria-hidden="true" class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'} "></i>
                   </c:if>
-                   <fmt:message key="${button.codeText}"/>
+                  <c:if test="${fn:startsWith(button.codeText,'=')}">
+                      <c:out value="${fn:substring(button.codeText, 1, -1)}"/>
+                  </c:if>
+                  <c:if test="${!fn:startsWith(button.codeText,'=')}">
+                      <fmt:message key="${button.codeText}"/>
+                  </c:if>
+
                   </a>
                   </li>
             </c:forEach>
@@ -127,13 +133,19 @@
                   <c:url var="thelink" value=""/>
                   </c:if>
                   <li>
-                  <a class="btn <c:out value="${button.style}" /> btn-sm a_item" style="margin-bottom:5px;color: white;" href="${thehref}" onclick="${thelink}">
+                  <a class="btn ${button.style.style} btn-sm a_item" style="margin-bottom:5px;${(empty button.style.style)? '' : 'color: white;'};" href="${thehref}" onclick="${thelink}">
                   <c:if test="${fn:startsWith(button.icon, '/')}">
                   <img src="<c:url value="${button.icon}"/>" alt="${button.codeText}"/>
                   </c:if>                  <c:if test="${!fn:startsWith(button.icon, '/')}">
-                  <i aria-hidden="true" class="${button.icon}"></i>
+                  <i aria-hidden="true" class="${button.icon} ${(button.style.style eq 'btn-warning' or button.style.style eq 'btn-light')?'':' icon-white'} "></i>
                   </c:if>
-                   <fmt:message key="${button.codeText}"/>
+                  <c:if test="${fn:startsWith(button.codeText,'=')}">
+                      <c:out value="${fn:substring(button.codeText, 1, -1)}"/>
+                  </c:if>
+                  <c:if test="${!fn:startsWith(button.codeText,'=')}">
+                      <fmt:message key="${button.codeText}"/>
+                  </c:if>
+
                   </a>
                   </li>
                   </c:forEach>
