@@ -278,18 +278,21 @@ public class EstadisticaLogicaEJB extends EstadisticaEJB implements EstadisticaL
             // Oracle: user_segments agrupa por segmento (tabla, índice, lob...)
             // Filtramos solo TABLE y sumamos para consolidar particiones si las hay
             List<Object[]> results = entityManager.createNativeQuery(
-                    "SELECT " + " segment_name AS table_name, SUM(bytes) AS total_bytes " + " FROM user_segments "
-                            + " WHERE segment_type IN ('TABLE', 'TABLE PARTITION', 'TABLE SUBPARTITION') "
-                            + " GROUP BY segment_name ")
-                    .getResultList();
+
+                    "SELECT table_name,total_bytes from VW_TABLE_SIZES"
+
+            // Adaptar consulta oracle de mida de taules de bbdd a una VISTA #1220
+            /*
+            "SELECT " + " segment_name AS table_name, SUM(bytes) AS total_bytes " + " FROM user_segments "
+                    + " WHERE segment_type IN ('TABLE', 'TABLE PARTITION', 'TABLE SUBPARTITION') "
+                    + " GROUP BY segment_name " */
+            ).getResultList();
 
             for (Object[] row : results) {
 
                 tableSizes.put((String) row[0], ((Number) row[1]).longValue());
             }
         }
-        
-               
 
         // Ordenar el Map pels valors (de major a menor) i retornar un LinkedHashMap
         Map<String, Long> sortedTableSizes = tableSizes.entrySet().stream()
