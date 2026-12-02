@@ -32,7 +32,7 @@ public abstract class PortaFIBFilesBaseController<I extends IGenAppEntity, PK ex
    * @return
    */
   protected FilesFormManager<Fitxer> getFilesFormManager() {
-    return new PortaFIBFilesFormManager(fitxerEjb);
+    return new PortaFIBFilesFormManager(fitxerEjb, this.getClass().getName());
   }
 
   public boolean deleteFile(Long fileID) {

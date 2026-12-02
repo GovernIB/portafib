@@ -620,7 +620,7 @@ public abstract class AbstractSignatureService extends RestUtils {
     public static FitxerBean convertFirmaSimpleFileToFitxerBean(Document asf, String type, String transactionID,
             String signID) throws I18NException {
         FitxerBean fileToSign = new FitxerBean();
-        fileToSign.setDescripcio(null);
+        fileToSign.setDescripcio("ASS:: convertFirmaSimpleFileToFitxerBean");
         if (asf.getMime() != null) {
             final String mime = asf.getMime();
             fileToSign.setMime(mime);
@@ -652,6 +652,7 @@ public abstract class AbstractSignatureService extends RestUtils {
         FileDataSource fds = new FileDataSource(file);
 
         fileToSign.setData(new DataHandler(fds));
+        fileToSign.setDescripcio("ASS::convertFirmaSimpleFileToFitxerBean ");
         return fileToSign;
     }
 

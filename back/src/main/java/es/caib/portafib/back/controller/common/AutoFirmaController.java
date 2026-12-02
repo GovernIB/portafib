@@ -803,6 +803,7 @@ public class AutoFirmaController extends FitxerController implements PeticioDeFi
             f.setFitxerID(Long.parseLong(data[i]));
             f.setNom(fileName.getName());
             f.setTamany(fileName.length());
+            f.setDescripcio("AFC::executeSelect");
 
             list.add(f);
         }

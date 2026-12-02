@@ -164,6 +164,7 @@ public class PeticioFirmaMassivaController implements PeticioDeFirmaFields {
                 arxiuActual.setMime(ConstantsV2.MIME_TYPE_BINARY);
                 arxiuActual.setMime(Utils.getMimeType(arxiuPujat.getOriginalFilename()));
                 arxiuActual.setTamany(arxiuPujat.getSize());
+                arxiuActual.setDescripcio("PFMC::peticioMassivaPost() ");
 
                 arxiuActual.setData(new DataHandler(new MultipartFileDataSource(arxiuPujat)));
 

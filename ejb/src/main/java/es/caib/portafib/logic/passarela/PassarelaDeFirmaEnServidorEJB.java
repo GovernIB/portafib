@@ -648,7 +648,7 @@ public class PassarelaDeFirmaEnServidorEJB extends AbstractPassarelaDeFirmaEJB<I
                 signedFile.setTamany(ss.getSignedData().length());
                 // Empram un TemporaryFileDataSource perquè el fitxer s'esborri quan ja no sigui necessari.
                 signedFile.setData(new DataHandler(new TemporaryFileDataSource(ss.getSignedData())));
-                signedFile.setDescripcio("Signed Document");
+                signedFile.setDescripcio("PDFES::getSignatureStatusAndResults() Signed Document");
 
             }
 

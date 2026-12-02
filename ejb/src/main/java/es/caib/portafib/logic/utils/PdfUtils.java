@@ -82,6 +82,7 @@ public class PdfUtils implements ConstantsV2 {
                 FitxerBean fileConvertedInfo = new FitxerBean(fileToConvertInfo);
                 fileConvertedInfo.setMime(MIME_TYPE_PDF);
                 fileConvertedInfo.setNom(fileToConvertInfo.getNom() + "." + PDF_FILE_EXTENSION);
+                fileConvertedInfo.setDescripcio("PU::convertToPDF()  fileConverted 1");
                 return fileConvertedInfo;
             }
 
@@ -142,6 +143,7 @@ public class PdfUtils implements ConstantsV2 {
                 fileConvertedInfo.setNom(newFileName);
                 fileConvertedInfo.setTamany(baos.size());
                 fileConvertedInfo.setData(new DataHandler(new ByteArrayDataSource(baos.toByteArray(), newFileName)));
+                fileConvertedInfo.setDescripcio("PU::convertToPDF() Converted to PDF");
 
                 return fileConvertedInfo;
             } catch (InputDocumentNotSupportedException idnse) {

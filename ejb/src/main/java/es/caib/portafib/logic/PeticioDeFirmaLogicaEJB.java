@@ -873,6 +873,7 @@ public class PeticioDeFirmaLogicaEJB extends PeticioDeFirmaEJB implements Petici
         Set<Long> fitxersCreats = new HashSet<Long>();
 
         FitxerJPA fitxerAdaptat = new FitxerJPA(FitxerBean.toBean(peticioDeFirma.getFitxerAFirmar()));
+        fitxerAdaptat.setDescripcio("PDFLE::thingsToDoInXADESorCADESWhenStartsPeticioDeFirma fitxerAdaptat [" + peticioDeFirma.getFitxerAFirmar().getDescripcio() + "]");
         fitxerAdaptat.setFitxerID(0);
         fitxerAdaptat = fitxerLogicaEjb.createFitxerField(fitxerAdaptat,
                 new FitxerIdDataSource(peticioDeFirma.getFitxerAFirmarID()), fitxersCreats, FITXERADAPTATID);
@@ -1007,6 +1008,7 @@ public class PeticioDeFirmaLogicaEJB extends PeticioDeFirmaEJB implements Petici
                 fileToConvertInfo.setMime(fitxer.getMime());
                 fileToConvertInfo.setNom(fitxer.getNom());
                 fileToConvertInfo.setTamany(fileToConvert.length());
+                fileToConvertInfo.setDescripcio("PDFL::thingsToDoInPADESWhenStartsPeticioDeFirma()");
 
                 try {
                     Fitxer fitxerConvertit = PdfUtils.convertToPDF(fileToConvert, fileToConvertInfo);
@@ -1105,6 +1107,7 @@ public class PeticioDeFirmaLogicaEJB extends PeticioDeFirmaEJB implements Petici
             f.setMime(ConstantsV2.MIME_TYPE_PDF);
             f.setNom("TaulaDeFirmesDePeticio_" + peticioDeFirma.getPeticioDeFirmaID() + ".pdf");
             f.setTamany(dstPDF.length());
+            f.setDescripcio("PDFL::thingsToDoInPADESWhenStartsPeticioDeFirma() TaulaDeFirmesDePeticio");
 
             try {
                 f = fitxerLogicaEjb.createFull(f);
@@ -2300,7 +2303,7 @@ public class PeticioDeFirmaLogicaEJB extends PeticioDeFirmaEJB implements Petici
             // 1.- Crear fitxer en BBDD
 
             FitxerJPA fitxer = new FitxerJPA();
-            fitxer.setDescripcio("");
+            fitxer.setDescripcio("PDFL::nouFitxerFirmat()");
             fitxer.setMime(validacioResponse.getMime());
 
             // Fixam el nom del fitxer d'acord amb el nom base original #476

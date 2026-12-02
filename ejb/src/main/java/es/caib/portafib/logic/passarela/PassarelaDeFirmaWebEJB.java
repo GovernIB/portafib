@@ -526,7 +526,7 @@ public class PassarelaDeFirmaWebEJB extends AbstractPassarelaDeFirmaEJB<ISignatu
                 signedFile.setMime(ConstantsV2.MIME_TYPE_PDF);
                 signedFile.setTamany(ss.getFitxerFirmat().length());
                 signedFile.setData(new DataHandler(fds));
-                signedFile.setDescripcio("Signed Document");
+                signedFile.setDescripcio("PDFW::convertToPassarelaSignatureResult() Signed Document");
             }
         }
 

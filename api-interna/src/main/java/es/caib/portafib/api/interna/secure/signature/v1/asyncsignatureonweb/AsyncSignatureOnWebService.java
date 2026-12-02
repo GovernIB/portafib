@@ -1119,7 +1119,7 @@ public class AsyncSignatureOnWebService extends AbstractSignatureService impleme
                     new I18NArgumentCode(PeticioDeFirmaFields.FITXERAFIRMARID.fullName));
         } else {
             Document fileToSign = signatureRequest.getFileToSign();
-            FitxerJPA fitxerAFirmar = new FitxerJPA(fileToSign.getName(), null, fileToSign.getData().length,
+            FitxerJPA fitxerAFirmar = new FitxerJPA(fileToSign.getName(), "ASOWS::signatureRequestToPeticioDeFirmaJPAFull fitxerAFirmar", fileToSign.getData().length,
                     fileToSign.getMime());
             FitxerJPA f = fitxerLogicaEjb.createFitxerField(fitxerAFirmar,
                     new ByteArrayDataSource(fileToSign.getData()), fitxersCreats, PeticioDeFirmaFields.FITXERAFIRMARID);
@@ -1133,6 +1133,7 @@ public class AsyncSignatureOnWebService extends AbstractSignatureService impleme
             FitxerJPA logoSegellOrig = fitxerLogicaEjb.findByPrimaryKey(jpa.getLogoSegellID());
             FitxerJPA logoSegellCopia = FitxerJPA.toJPA(logoSegellOrig);
             logoSegellCopia.setFitxerID(0);
+            logoSegellCopia.setDescripcio("ASOWS::signatureRequestToPeticioDeFirmaJPAFull logoSegellCopia");
             FitxerJPA f = fitxerLogicaEjb.createFitxerField(logoSegellCopia,
                     new FitxerIdDataSource(jpa.getLogoSegellID()), fitxersCreats, PeticioDeFirmaFields.LOGOSEGELLID);
 

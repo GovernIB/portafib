@@ -133,7 +133,7 @@ public abstract class RestApiFirmaSimpleUtils<K extends ApisIBKeyValue> extends 
     public FitxerBean convertFirmaSimpleFileToFitxerBean(FirmaSimpleFile asf, String type, String transactionID,
             String signID) throws Exception {
         FitxerBean fileToSign = new FitxerBean();
-        fileToSign.setDescripcio(null);
+        fileToSign.setDescripcio("RAFSU::convertFirmaSimpleFileToFitxerBean");
         final String mime = asf.getMime();
         fileToSign.setMime(mime);
         fileToSign.setNom(asf.getNom());

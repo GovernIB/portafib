@@ -6,7 +6,6 @@ import es.caib.portafib.model.entity.Fitxer;
 import org.fundaciobit.genapp.common.filesystem.IFileManager;
 import org.fundaciobit.genapp.common.web.controller.FilesFormManager;
 
-
 /**
  * Gestiona Multiples Fitxers d'un Form
  * 
@@ -15,13 +14,28 @@ import org.fundaciobit.genapp.common.web.controller.FilesFormManager;
  */
 public class PortaFIBFilesFormManager extends FilesFormManager<Fitxer> {
 
-  public PortaFIBFilesFormManager(IFileManager<Fitxer> fitxerEjb) {
-    super(fitxerEjb);
-  }
+    @Deprecated
+    public PortaFIBFilesFormManager(IFileManager<Fitxer> fitxerEjb) {
+        super(fitxerEjb);
+    }
 
-  @Override
-  public FitxerJPA createEmptyFile() {    
-    return new FitxerJPA();
-  }
+    public PortaFIBFilesFormManager(IFileManager<Fitxer> fitxerEjb, String formClassName) {
+        super(fitxerEjb, formClassName);
+    }
+
+    @Override
+    public FitxerJPA createEmptyFile() {
+        FitxerJPA f = new FitxerJPA();
+
+        String info;
+        if (formClassName != null) {
+            info = "Form: " + this.formClassName + " - ";
+        } else {
+            info = this.getClass().getName();
+        }
+
+        f.setDescripcio("PFMC::createEmptyFile() " + info);
+        return f;
+    }
 
 }

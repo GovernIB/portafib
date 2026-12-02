@@ -36,6 +36,7 @@ public class TestJAXB {
 
     FitxerBean fitxer = new FitxerBean();
     fitxer.setData(new DataHandler(new URLDataSource(resource)));
+    fitxer.setDescripcio("test: annex_1.txt");
 
     PeticioDeFirmaBean peticio = new PeticioDeFirmaBean();
     peticio.setFitxerAFirmar(fitxer);
