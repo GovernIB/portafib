@@ -141,7 +141,13 @@ public class FitxersOrfesDiscDurAdminController extends FitxerController {
         // Fitxers que existeixen fisicament però no en BBDD
         List<Fitxer> fitxersOrfes = new ArrayList<>();
         for (String fdd : fitxersFisics) {
-            Long fitxerID = Long.parseLong(fdd);
+            Long fitxerID;
+            try {
+              fitxerID = Long.parseLong(fdd);
+            } catch (NumberFormatException e) {
+                // Si el nom del fitxer no és un número, es pot ignorar
+                continue;
+            }
             if (!fitxersBBDD.contains(fitxerID)) {
                 Fitxer fitxer = new FitxerBean();
                 fitxer.setNom(fdd);
